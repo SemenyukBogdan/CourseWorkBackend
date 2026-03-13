@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Перенаправлення HTTP на HTTPS (для production)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Якщо запит до існуючого файлу/директорії — віддати як є
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Всі інші запити — на index.php
+RewriteRule ^(.*)$ index.php [QSA,L]
